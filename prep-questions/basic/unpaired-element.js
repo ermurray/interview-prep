@@ -29,7 +29,16 @@
 // example output: 7
 
 const unpairedElement = (array) => {
-  // your solution here
+  const seen = new Set();
+  array.forEach((el) => {
+    if (seen.has(el)) {
+      seen.delete(el);
+    } else {
+      seen.add(el);
+    }
+  });
+
+  return seen.values().next().value;
 };
 
 export { unpairedElement };

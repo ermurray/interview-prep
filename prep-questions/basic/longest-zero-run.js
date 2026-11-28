@@ -33,18 +33,22 @@
 
 // Naive approach
 const longestZeroRun = (input) => {
-  let longestRun = 0;
-  let currentRun = 0;
-  let stringedInput = input.toString();
-  for (const char of stringedInput) {
+  const binaryString = input.toString(2).split('');
+
+  let count = 0;
+  let longest = 0;
+  binaryString.forEach((char) => {
     if (char === '0') {
-      currentRun++;
-    } else {
-      longestRun = Math.max(longestRun, currentRun);
-      currentRun = 0;
+      count += 1;
     }
-  }
-  return longestRun;
+
+    if (char === '1' && count > longest) {
+      longest = count;
+      count = 0;
+    }
+  });
+
+  return longest;
 };
 
 export { longestZeroRun };

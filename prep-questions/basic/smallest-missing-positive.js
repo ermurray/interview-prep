@@ -24,8 +24,30 @@
 // example input: [-1, -3]
 // example output: 1
 
+// niave approach
+// const smallestMissingPositive = (array) => {
+//   let smallest = 1;
+//   const sortedNonNeg = array.sort((a, b) => a - b).filter((el) => el >= 0);
+
+//   for (const num of sortedNonNeg) {
+//     if (sortedNonNeg.some((n) => n === smallest)) {
+//       smallest += 1;
+//     } else {
+//       return smallest;
+//     }
+//   }
+
+//   return smallest;
+// };
+
 const smallestMissingPositive = (array) => {
-  // your solution here
+  const seen = new Set(array);
+
+  let i = 1;
+  while (seen.has(i)) {
+    i += 1;
+  }
+  return i;
 };
 
 export { smallestMissingPositive };

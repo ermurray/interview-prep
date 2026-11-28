@@ -33,3 +33,14 @@
 
 // Naive approach
 const rotateArray = (array, k) => {
+  if (k <= 0 || k % array.length === 0) return array;
+
+  const arrayCopy = [...array];
+  const spliced = arrayCopy.splice(array.length - (k % array.length));
+
+  arrayCopy.unshift(...spliced);
+
+  return arrayCopy;
+};
+
+export { rotateArray };

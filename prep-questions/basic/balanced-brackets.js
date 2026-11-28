@@ -37,18 +37,16 @@ const bracketPairs = {
 
 const balancedBrackets = (str) => {
   if (str.length % 2 !== 0) return 0;
-  const trimmedStr = str.trim();
-
-  const depth = 0;
-  const midIndex = trimmedStr.length / 2 - 1;
-  const firstHalf = trimmedStr.split().slice(0, midIndex + 1);
-
-  for (const [i, char] of firstHalf.entries()) {
-    const fromEnd = -(i + 1);
-    if (str[fromEnd] !== bracketPairs[char]) return 0;
+  const openingBracketsStack = [];
+  for (const char of str) {
+    if (bracketPairs[char]) {
+      openingBracketsStack.push(char);
+    } else {
+      const lastOpeningBracket = openingBracketsStack.pop();
+      if (bracketPairs[lastOpeningBracket] !== char) return 0;
+    }
   }
-
-  return 1;
+  return openingBracketsStack.length === 0 ? 1 : 0;
 };
 
 export { balancedBrackets };
