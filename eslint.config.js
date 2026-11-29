@@ -69,8 +69,10 @@ export default [
       eqeqeq: ['error', 'smart'], // allows `x == null`
       'no-var': 'error',
       'prefer-const': 'warn',
-      // Airbnb bans for...in / for...of / labels / with: show as warnings, not errors
-      'no-restricted-syntax': 'warn',
+      // Airbnb bans for...in / for...of / labelled statements. Plain loops are allowed here:
+      // they can break/continue/return early (array methods can't), and they don't create
+      // a callback per element. `with` needs no ban: ES modules are strict, so it's a syntax error.
+      'no-restricted-syntax': 'off',
       // ESM has no __filename/__dirname, so files recreate them under the same names.
       'no-underscore-dangle': ['error', { allow: ['__filename', '__dirname'] }],
     },
@@ -88,6 +90,9 @@ export default [
       // Stub getters (`get size() {}`) have no body yet. The tests check that your getters
       // return the right thing, so nothing is lost by turning this off.
       'getter-return': 'off',
+      // Loop-style solutions: `i++` in for loops, and labelled break/continue to leave nested loops.
+      'no-plusplus': 'off',
+      'no-labels': 'off',
       // Stub classes have empty constructors and methods that don't use `this` yet.
       'no-useless-constructor': 'off',
       'class-methods-use-this': 'off',
