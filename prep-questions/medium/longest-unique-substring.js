@@ -31,7 +31,21 @@
 // example output: 3
 
 const longestUniqueSubstring = (str) => {
-  // your solution here
+  const seen = new Map();
+  let windowStart = 0;
+  let longest = 0;
+
+  for (let i = 0; i < str.length; i++) {
+    const char = str[i];
+    if (seen.has(char) && seen.get(char) >= windowStart) {
+      windowStart = seen.get(char) + 1;
+    }
+
+    seen.set(char, i);
+    longest = Math.max(longest, i - windowStart + 1);
+  }
+
+  return longest;
 };
 
 export { longestUniqueSubstring };
