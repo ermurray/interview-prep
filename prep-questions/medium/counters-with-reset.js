@@ -38,8 +38,46 @@
 // example input: 5, [3, 4, 4, 6, 1, 4, 4]
 // example output: [3, 2, 2, 4, 2]
 
+// unoptomized
+// const countersWithReset = (n, operations) => {
+//   const counters = new Array(n).fill(0);
+//   let max = 0;
+
+//   for (const op of operations) {
+//     if (op >= n + 1) {
+//       counters.fill(max);
+//     } else {
+//       counters[op - 1] += 1;
+//       max = counters[op - 1] > max ? counters[op - 1] : max;
+//     }
+//   }
+
+//   return counters;
+// };
+
 const countersWithReset = (n, operations) => {
-  // your solution here
+  const counters = new Array(n).fill(0);
+  let max = 0;
+  let lastReset = 0;
+
+  for (const op of operations) {
+    if (op >= n + 1) {
+      lastReset = max;
+    } else {
+      const index = op - 1;
+      if (counters[index] < lastReset) {
+        counters[index] = lastReset;
+      }
+
+      counters[index] += 1;
+
+      if (counters[index] > max) {
+        max = counters[index];
+      }
+    }
+  }
+
+  return counters.map((counter) => (counter < lastReset ? lastReset : counter));
 };
 
 export { countersWithReset };

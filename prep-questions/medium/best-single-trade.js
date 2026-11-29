@@ -31,7 +31,20 @@
 // example output: 5
 
 const bestSingleTrade = (prices) => {
-  // your solution here
+  let min = prices[0];
+  let profit = 0;
+
+  for (const p of prices) {
+    if (p <= min) {
+      min = p;
+    }
+    const currentProfit = p - min;
+    if (currentProfit > profit) {
+      profit = currentProfit;
+    }
+  }
+
+  return profit;
 };
 
 export { bestSingleTrade };
