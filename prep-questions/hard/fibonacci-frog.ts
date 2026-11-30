@@ -46,12 +46,12 @@ const fibonacciFrog = (array: number[]): number => {
     fibJumps.push(fibJumps[fibIndex - 1] + fibJumps[fibIndex - 2]);
   }
 
-  const jumpCount: number[] = new Array(array.length + 1).fill(Infinity); //array of jump counts to a spot;
+  const jumpCount: number[] = new Array(array.length + 1).fill(Infinity); // array of jump counts to a spot;
 
   for (let spot = 0; spot <= array.length; spot++) {
     if (array[spot] === 0) continue;
     for (const jump of fibJumps) {
-      const from = spot - jump; //negative -1 is the bank.
+      const from = spot - jump; // negative -1 is the bank.
       if (from < -1) break;
       if (from === -1) {
         jumpCount[spot] = 1; // jumps there in 1;
