@@ -1,8 +1,9 @@
 # Interview practice
 
 Practice questions from the *Senior Frontend / Fullstack Interview Practice Set*, each with unit tests.
-Uses ES modules and Node's built-in test runner, so the tests need nothing installed (Node 20+; developed on Node 24).
-Linting and formatting need `npm install` and Node 24+ (see [Linting](#linting)).
+Written in **TypeScript**. Node 24 runs the `.ts` files directly (it strips the types), so there is
+no build step and the tests need nothing installed: just Node 24+ and the built-in test runner.
+Type-checking, linting and formatting need `npm install` (see [Type-checking and linting](#type-checking-and-linting)).
 
 There are five series. Series 1–4 each practise the same concepts with different problems (for example,
 *unpaired element* → *missing element* → *duplicate value* → *majority element*, or *skyline blocks* →
@@ -62,17 +63,25 @@ by hand with `git switch practice && git pull && git merge origin/main`.
 Run `npm run setup` once per clone to turn the hooks on. You can run the checks by hand with
 `npm run check:unanswered` and `npm run check:no-practice`.
 
-## Linting
+## Type-checking and linting
 
 ```sh
-npm install          # once per clone: installs ESLint + Prettier (dev only, the tests need nothing)
+npm install          # once per clone: installs TypeScript, ESLint + Prettier (dev only, the tests need nothing)
+npm run typecheck    # tsc: type-check every question, test and script
 npm run lint         # check everything
 npm run lint:fix     # fix what can be fixed automatically
 npm run format       # format with Prettier (Airbnb style: 2 spaces, single quotes, 100 cols)
-npx eslint prep-questions/basic/rotate-array.js   # one file
+npx eslint prep-questions/basic/rotate-array.ts   # one file
 ```
 
-The rules live in `eslint.config.js`. The base is the
+`tsconfig.json` is strict. It also sets `erasableSyntaxOnly`, because Node can only run TypeScript
+whose types can simply be deleted: no `enum`, no `namespace` and no constructor parameter
+properties (`constructor(private x: number)`). Use a union of string literals or a plain object instead
+of an enum, and declare class fields normally. Type-only imports use `import type`. The tests import
+each question's types, so if you change a function's signature, `npm run typecheck` tells you which
+tests no longer match.
+
+The lint rules live in `eslint.config.ts`. The base is the
 [Airbnb style guide](https://github.com/airbnb/javascript) (via `eslint-config-airbnb-extended`),
 with `eslint-config-prettier` last so formatting is left to Prettier. On top of that the rules are
 tuned per kind of file:
@@ -81,29 +90,30 @@ tuned per kind of file:
 | ----- | ---------------- |
 | `prep-questions*/` | Unused **parameters** are allowed (stubs don't use them yet), but unused local variables are not. `getter-return`, `no-useless-constructor` and `class-methods-use-this` are off because stubs are empty; the tests check what your code returns. `no-plusplus` and `no-labels` are off so loop-style solutions can use `i++` and `break outer`. Each file **must** keep a named `export { ... }` (`local/require-named-export`) and must not use `export default`, because the tests load solutions with `const { fn } = await load(...)`. Scaffolding that is part of a question (like series 3's placeholder `_`) is marked `// provided` so the unanswered check allows it. `no-unused-modules` and `prefer-default-export` are off: static analysis can't see those dynamic imports, and each question has one named export by design. |
 | `tests*/` | Parameters kept only for arity (like `function (_a, _b)`) must start with `_`. Rules that would ban deliberate fixtures are off: `no-extend-native` (polyfill tests), `prefer-promise-reject-errors`, `no-promise-executor-return`, `no-plusplus`, `max-classes-per-file` and `no-await-in-loop`. `no-use-before-define` allows callbacks that use a variable declared after them. |
-| `run-tests.js`, `scripts/` | CLI scripts: `console`, shebangs, sync `fs` calls, `process.exit`, `continue` and `++` are allowed. |
-| everything | Airbnb base + Node rules, `.js` extensions required on relative imports (Node ESM needs them, unlike Airbnb's default), no mutable exports, `===` except `== null`, no `var`, `prefer-const` (warning). `no-restricted-syntax` is off, so `for`, `for...of`, `for...in` and labelled `break`/`continue` are all allowed: loops can exit early, and they avoid creating a callback per element. |
+| `run-tests.ts`, `scripts/` | CLI scripts: `console`, shebangs, sync `fs` calls, `process.exit`, `continue` and `++` are allowed. |
+| everything | Airbnb base + Node + TypeScript rules, file extensions required on relative imports (`.ts`: Node ESM needs them, unlike Airbnb's default), no mutable exports, `===` except `== null`, no `var`, `prefer-const` (warning). `no-restricted-syntax` is off, so `for`, `for...of`, `for...in` and labelled `break`/`continue` are all allowed: loops can exit early, and they avoid creating a callback per element. |
 
-CI runs the linter on every pull request to `main`, alongside the unanswered check.
+CI type-checks and lints every pull request to `main`, alongside the unanswered check.
 
 ## Layout
 
 ```
-prep-questions/<section>/<question>.js     # series 1: question, examples, your solution (exported)
-prep-questions-2/<section>/<question>.js   # series 2
-prep-questions-3/<section>/<question>.js   # series 3
-prep-questions-4/<section>/<question>.js   # series 4
-prep-questions-5/<section>/<question>.js   # series 5 (basic, medium, hard only)
-tests/<section>/<question>.test.js         # series 1 tests
-tests-2/<section>/<question>.test.js       # series 2 tests
-tests-3/<section>/<question>.test.js       # series 3 tests
-tests-4/<section>/<question>.test.js       # series 4 tests
-tests-5/<section>/<question>.test.js       # series 5 tests
-run-tests.js                               # test runner
-scripts/check-unanswered.js                # keeps main free of answers
-scripts/check-no-practice-commits.js       # keeps practice commits out of main
-scripts/test-reporter.js                   # expected vs received output for failing tests
-eslint.config.js                           # lint rules (see Linting above)
+prep-questions/<section>/<question>.ts     # series 1: question, examples, your solution (exported)
+prep-questions-2/<section>/<question>.ts   # series 2
+prep-questions-3/<section>/<question>.ts   # series 3
+prep-questions-4/<section>/<question>.ts   # series 4
+prep-questions-5/<section>/<question>.ts   # series 5 (basic, medium, hard only)
+tests/<section>/<question>.test.ts         # series 1 tests
+tests-2/<section>/<question>.test.ts       # series 2 tests
+tests-3/<section>/<question>.test.ts       # series 3 tests
+tests-4/<section>/<question>.test.ts       # series 4 tests
+tests-5/<section>/<question>.test.ts       # series 5 tests
+run-tests.ts                               # test runner
+scripts/check-unanswered.ts                # keeps main free of answers
+scripts/check-no-practice-commits.ts       # keeps practice commits out of main
+scripts/test-reporter.ts                   # expected vs received output for failing tests
+eslint.config.ts                           # lint rules (see Type-checking and linting above)
+tsconfig.json                              # TypeScript settings (strict, Node-runnable syntax only)
 .prettierrc.json                           # formatting rules
 ```
 
@@ -128,24 +138,24 @@ Series 5 (gap-filling topics):
 Series 1 is the default. Add `--series N` / `-s N` for series 2, 3, 4 or 5.
 
 ```sh
-node run-tests.js                          # every series 1 test
-node run-tests.js medium                   # one section
-node run-tests.js basic rotate-array       # one question (".js" optional)
-node run-tests.js medium passing-cars max-subarray-sum   # several questions in a section
-node run-tests.js --list                   # list sections and questions
+node run-tests.ts                          # every series 1 test
+node run-tests.ts medium                   # one section
+node run-tests.ts basic rotate-array       # one question (".ts" optional)
+node run-tests.ts medium passing-cars max-subarray-sum   # several questions in a section
+node run-tests.ts --list                   # list sections and questions
 
-node run-tests.js -s 2                     # every series 2 test
-node run-tests.js -s 2 hard coin-ways      # one series 2 question
-node run-tests.js -s 2 --list              # list series 2
+node run-tests.ts -s 2                     # every series 2 test
+node run-tests.ts -s 2 hard coin-ways      # one series 2 question
+node run-tests.ts -s 2 --list              # list series 2
 
-node run-tests.js -s 3 medium car-pooling  # one series 3 question
-node run-tests.js -s 3                     # every series 3 test
+node run-tests.ts -s 3 medium car-pooling  # one series 3 question
+node run-tests.ts -s 3                     # every series 3 test
 
-node run-tests.js -s 4 hard word-ladder    # one series 4 question
-node run-tests.js -s 4                     # every series 4 test
-node run-tests.js -s 5 hard fibonacci-frog # one series 5 question
+node run-tests.ts -s 4 hard word-ladder    # one series 4 question
+node run-tests.ts -s 4                     # every series 4 test
+node run-tests.ts -s 5 hard fibonacci-frog # one series 5 question
 
-node run-tests.js --help                   # usage
+node run-tests.ts --help                   # usage
 ```
 
 The same through npm (note the `--`):
@@ -174,7 +184,7 @@ solution returned, and the same failures are listed again, one line each, at the
 
 ```
 ✖ basic › rotate-array (series 1)
-  ✖ [1, 2, 3, 4, 5], 2 -> [4, 5, 1, 2, 3]  tests/basic/rotate-array.test.js:7
+  ✖ [1, 2, 3, 4, 5], 2 -> [4, 5, 1, 2, 3]  tests/basic/rotate-array.test.ts:7
       Expected: [ 4, 5, 1, 2, 3 ]
       Received: [ 3, 4, 5, 1, 2 ]
       first difference at index [0]: expected 4, received 3
@@ -187,20 +197,24 @@ Failing tests (1)
 
 If your code throws, you get the error and the line in your file that threw. If a file won't load
 (for example, an unfinished function), you get the syntax error and its line. Add `--spec` to use
-Node's built-in output instead: `node run-tests.js --spec basic`.
+Node's built-in output instead: `node run-tests.ts --spec basic`. A question you haven't answered
+yet shows as *Not answered yet*: the stub still throws `Not implemented`.
 
 ### Testing a different solutions folder
 
-Set `SOLUTIONS_DIR` to run the tests against another folder with the same `<section>/<question>.js` layout:
+Set `SOLUTIONS_DIR` to run the tests against another folder with the same `<section>/<question>.ts`
+layout (plain `.js` files work too):
 
 ```sh
-SOLUTIONS_DIR=./my-other-attempt node run-tests.js hard
+SOLUTIONS_DIR=./my-other-attempt node run-tests.ts hard
 ```
 
 ## Workflow
 
 1. On the `practice` branch, open a question file, read the prompt and examples, and set a timer
    (30 min Easy, 45 Medium, 60 Hard).
-2. Write your solution in the stub function. Keep the `export { ... }` line at the bottom.
-3. Run that question's tests: `node run-tests.js [-s 2|3|4|5] <section> <question>`.
+2. Write your solution in the stub function, replacing the `throw new Error('Not implemented');` line.
+   The parameter and return types are part of the question; keep the `export { ... }` line at the bottom.
+3. Run that question's tests: `node run-tests.ts [-s 2|3|4|5] <section> <question>`. Run
+   `npm run typecheck` too: the types are part of the practice.
 4. Score yourself 1–4 and redo anything scored 1–2 a week later.
