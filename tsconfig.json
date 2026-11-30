@@ -1,0 +1,21 @@
+{
+  // Type-checks every .ts file (`npm run typecheck`) and powers VS Code's inline errors.
+  // Node 24 runs these files directly by stripping the types, so there is no build step:
+  // erasableSyntaxOnly rejects TypeScript-only runtime syntax (enum, namespace, constructor
+  // parameter properties) that Node can't strip.
+  "compilerOptions": {
+    "target": "ES2024",
+    "lib": ["ES2024"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "skipLibCheck": true
+  },
+  "include": ["**/*.ts"],
+  "exclude": ["node_modules"]
+}
