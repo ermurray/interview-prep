@@ -39,8 +39,31 @@
 // example output: 3
 
 const fibonacciFrog = (array: number[]): number => {
-  // your solution here
-  throw new Error('Not implemented');
+  const fibJumps: number[] = [1, 2];
+  let fibIndex = 1;
+  while (fibJumps[fibIndex] < array.length + 1) {
+    fibIndex += 1;
+    fibJumps.push(fibJumps[fibIndex - 1] + fibJumps[fibIndex - 2]);
+  }
+
+  const jumpCount: number[] = new Array(array.length + 1).fill(Infinity); //array of jump counts to a spot;
+
+  for (let spot = 0; spot <= array.length; spot++) {
+    if (array[spot] === 0) continue;
+    for (const jump of fibJumps) {
+      const from = spot - jump; //negative -1 is the bank.
+      if (from < -1) break;
+      if (from === -1) {
+        jumpCount[spot] = 1; // jumps there in 1;
+      } else if (jumpCount[from] + 1 < jumpCount[spot]) {
+        jumpCount[spot] = jumpCount[from] + 1;
+      }
+    }
+  }
+
+  return jumpCount[array.length] === Infinity ? -1 : jumpCount[array.length];
 };
+
+fibonacciFrog([0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0]);
 
 export { fibonacciFrog };
