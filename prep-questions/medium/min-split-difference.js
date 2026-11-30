@@ -31,7 +31,18 @@
 // example output: 1
 
 const minSplitDifference = (array) => {
-  // your solution here
+  const totalSum = array.reduce((acc, curr) => acc + curr, 0);
+  let left = 0;
+  let best = Infinity;
+
+  array.forEach((element, index) => {
+    if (index === array.length - 1) return;
+    left += element;
+    const right = totalSum - left;
+    best = Math.min(best, Math.abs(left - right));
+  });
+
+  return best;
 };
 
 export { minSplitDifference };
