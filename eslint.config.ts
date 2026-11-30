@@ -89,9 +89,11 @@ export default [
       // Stub getters (`get size() {}`) have no body yet. The tests check that your getters
       // return the right thing, so nothing is lost by turning this off.
       'getter-return': 'off',
-      // Loop-style solutions: `i++` in for loops, and labelled break/continue to leave nested loops.
+      // Loop-style solutions: `i++` in for loops, `continue` as a guard clause, and labelled
+      // break/continue to leave nested loops.
       'no-plusplus': 'off',
       'no-labels': 'off',
+      'no-continue': 'off',
       // Stub classes have empty constructors and methods that don't use `this` yet.
       '@typescript-eslint/no-useless-constructor': 'off',
       '@typescript-eslint/class-methods-use-this': 'off',
