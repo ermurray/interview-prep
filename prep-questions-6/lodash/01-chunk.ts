@@ -16,9 +16,9 @@
 //
 // Concept: the first of the lodash-style helpers, small functions every codebase ends up writing.
 // The skills are generic types and careful edges. chunk<T> works for an array of anything and
-// returns T[][], so the caller keeps their types. Step through the array SIZE at a time (i += SIZE)
-// and take arr.slice(i, i + SIZE): slice never reads past the end, so the short last chunk needs no
-// special case. Guard the bad SIZE first: with SIZE 0 the loop would never advance.
+// returns T[][], so the caller keeps their types. Step through the array SIZE elements at a time and
+// copy out each piece; the built-in slice never reads past the end of an array, so the short last
+// chunk needs no special case. Guard the bad SIZE first: with SIZE 0 the loop would never advance.
 //
 // example input: [1, 2, 3, 4, 5], 2
 // example output: [[1, 2], [3, 4], [5]]

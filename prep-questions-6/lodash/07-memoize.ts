@@ -24,7 +24,8 @@
 // its own. This is dp/01's memo, made reusable. Check cache.has(key), not cache.get(key), so that a
 // stored undefined or 0 still counts as cached. The typing keeps FN's signature: A extends unknown[]
 // captures the argument types and R the result, so the memoized function is (...args: A) => R plus a
-// cache property. Object.assign(fn, { cache }) attaches the property and gives exactly that type.
+// cache property. Functions are objects, so you can attach the property to the function you return;
+// Object.assign does that and gives TypeScript exactly the combined type.
 //
 // example input: (n) => n * n, then calls 4, 4, 5
 // example output: 16, 16, 25 (FN runs twice)

@@ -20,8 +20,10 @@
 // plain {} object: it inherits properties such as 'constructor' and 'toString' from Object.prototype,
 // so a check like if (!result[key]) sees a function there for those keys and never creates the array.
 // Either check own properties (Object.hasOwn), or start from Object.create(null), an object with no
-// prototype and so no inherited keys. The ??= operator (result[key] ??= []) creates the bucket in one
-// expression. Record<K, T[]> is the TypeScript type for "an object from K to arrays of T".
+// prototype and so no inherited keys. The nullish assignment operator can create a missing bucket in
+// one expression, but only on an object with no prototype: on a plain {} it falls into the same trap,
+// because an inherited toString is not null or undefined. Record<K, T[]> is the TypeScript type for
+// "an object from K to arrays of T".
 //
 // example input: [6.1, 4.2, 6.3], Math.floor
 // example output: { 4: [4.2], 6: [6.1, 6.3] }

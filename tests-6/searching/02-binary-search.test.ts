@@ -49,10 +49,13 @@ test('every element of a 1,000-element array is found', () => {
 });
 test('100,000 lookups in an array of 1,000,000 in O(log N) each', () => {
   const a = Array.from({ length: 1000000 }, (_, i) => i * 3);
-  timed(500, 'halve the range on every step instead of scanning', () => {
-    for (let i = 0; i < 100000; i++) {
-      const t = (i * 7919) % 3000000;
-      assert.equal(find(a, t), t % 3 === 0 ? t / 3 : -1);
-    }
-  });
+  const targets = Array.from({ length: 100000 }, (_, i) => (i * 7919) % 3000000);
+  const results: number[] = [];
+  // One guard around the whole loop, so the timing measures the solution, not the guard.
+  timed(500, 'halve the range on every step instead of scanning', () =>
+    withForbidden([...builtins], () => {
+      for (const t of targets) results.push(binarySearch(a, t));
+    }),
+  );
+  targets.forEach((t, i) => assert.equal(results[i], t % 3 === 0 ? t / 3 : -1));
 });

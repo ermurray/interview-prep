@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { withForbidden } from '../helpers/forbid.ts';
 import load from '../helpers/load.ts';
 
 const { searchRange } = await load<
@@ -24,9 +25,25 @@ test('at the edges', () => {
   assert.deepEqual(searchRange([1, 1, 2, 3, 3], 1), [0, 1]);
   assert.deepEqual(searchRange([1, 1, 2, 3, 3], 3), [3, 4]);
 });
-test('1,000 calls on 1,000,000 equal values in O(log N) each', () => {
-  const a = new Array<number>(1000000).fill(7);
-  timed(500, 'finding one match and then walking left and right is O(N) here', () => {
-    for (let i = 0; i < 1000; i++) assert.deepEqual(searchRange(a, 7), [0, 999999]);
+test('20,000 calls with a run of 200,000 in the middle of 1,000,000, in O(log N) each', () => {
+  // 400,000 smaller values, then 200,000 copies of the target, then 400,000 larger values.
+  const a = Array.from({ length: 1000000 }, (_, i) => {
+    if (i < 400000) return 1;
+    return i < 600000 ? 7 : 9;
   });
+  const results: [number, number][] = [];
+  timed(500, 'scanning from the ends, or walking out from one match, is O(N) here', () =>
+    withForbidden(
+      [
+        'Array.prototype.indexOf',
+        'Array.prototype.lastIndexOf',
+        'Array.prototype.includes',
+        'Array.prototype.findIndex',
+      ],
+      () => {
+        for (let i = 0; i < 20000; i++) results.push(searchRange(a, 7));
+      },
+    ),
+  );
+  for (const r of results) assert.deepEqual(r, [400000, 599999]);
 });

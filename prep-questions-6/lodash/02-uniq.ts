@@ -19,10 +19,11 @@
 // Target: O(N) time.
 //
 // Concept: "have I seen this before?" is a Set lookup, O(1). Checking result.includes(x) for each
-// element works but is O(N²). Keep a Set of what you have seen and push an element to the result only
-// the first time; [...new Set(arr)] also works for uniq, because a Set keeps insertion order. For
-// uniqBy, put the KEYS in the Set, not the elements. Once uniqBy exists, uniq is just uniqBy with a key
-// function that returns the element itself: write the general one and build the special case from it.
+// element works but is O(N²). Keep a Set of what you have seen and add an element to the result only
+// the first time you see it. A Set already compares values the way this question asks (NaN equals
+// NaN) and remembers the order things were added. For uniqBy, put the KEYS in the Set, not the
+// elements. Once uniqBy exists, uniq is just uniqBy with a key function that returns the element
+// itself: write the general one and build the special case from it.
 //
 // example input: [2, 1, 2, 3, 1]
 // example output: [2, 1, 3]

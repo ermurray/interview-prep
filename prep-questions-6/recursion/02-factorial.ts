@@ -17,7 +17,7 @@
 //
 // Concept: the same shape as sum to N, with multiplication instead of addition: N! = N × (N - 1)!,
 // and the base case is 0! = 1 (the empty product, just as the empty sum is 0). The values grow very
-// fast: 18! already passes Number.MAX_SAFE_INTEGER (2^53 - 1), after which a plain number silently
+// fast: 19! already passes Number.MAX_SAFE_INTEGER (2^53 - 1), after which a plain number silently
 // loses precision. A bigint (written 120n, or BigInt(n)) is an integer of any size. A bigint and a
 // number cannot be mixed in one calculation, so convert with BigInt(n) first.
 //

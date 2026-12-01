@@ -3,7 +3,8 @@
 // Builds on: searching/02
 //
 // Given an array SORTED in ascending order and a TARGET, return [first, last]: the first and last
-// index where TARGET appears, or [-1, -1] if it does not appear.
+// index where TARGET appears, or [-1, -1] if it does not appear. Do not use indexOf, lastIndexOf,
+// includes or findIndex (the big test switches them off).
 //
 // For example:
 //   - given [5, 7, 7, 8, 8, 10] and TARGET = 8, the function should return [3, 4];

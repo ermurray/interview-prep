@@ -21,7 +21,7 @@
 // only list keys OBJ really has, so pick(user, ['nmae']) is a compile error. Pick<T, K> and Omit<T, K>
 // are built-in TypeScript utility types for exactly these results, so the caller gets precise types
 // back. For pick, Object.hasOwn(obj, key) tells "missing" apart from "there, but undefined" (the in
-// operator would also find inherited keys). For omit, copy first ({ ...obj }) and then delete the
+// operator would also find inherited keys). For omit, make a shallow copy first and then delete the
 // listed keys from the copy, never from the input.
 //
 // example input: { id: 1, name: 'Ann', email: 'ann@example.com', admin: false }, ['id', 'name']

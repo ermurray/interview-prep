@@ -23,7 +23,8 @@
 // the shortest to write, but on a 1,000 × 1,000 island the calls nest up to a million deep and overflow
 // the stack. Use your own stack instead: push the first cell, then pop a cell, push its unvisited land
 // neighbours, and repeat until the stack is empty. Swapping the stack for a queue turns this into BFS,
-// and the count is the same.
+// and the count is the same. As in searching/07, marking visited cells in one flat array (index
+// r × columns + c) is much faster than a Set of "r,c" strings.
 //
 // example input: ['11000', '11000', '00100', '00011']
 // example output: 3

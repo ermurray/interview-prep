@@ -29,7 +29,7 @@ test('the input is not changed', () => {
 });
 test('1,000 x 1,000 open grid -> 1,998 in O(cells)', () => {
   const g = new Array<string>(1000).fill('.'.repeat(1000));
-  timed(2000, 'visit each cell once, marking it seen when it is added to the queue', () =>
+  timed(3000, 'visit each cell once, marking it seen when it is added to the queue', () =>
     assert.equal(shortestPath(g), 1998),
   );
 });

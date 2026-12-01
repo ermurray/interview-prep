@@ -21,7 +21,8 @@
 // skip it, the best is just best(i - 1). best(i) is the larger of the two. Greedy rules such as "take
 // every other house" or "take the biggest" fail on examples like [2, 1, 1, 9]; the recurrence tries
 // both choices at every house without trying every combination. Two running values (best if this
-// house was taken, best if it was skipped) are all the memory you need.
+// house was taken, best if it was skipped) are all the memory you need. Walk the houses with a loop:
+// with 100,000 houses, a recursive version nests 100,000 calls deep and overflows the stack.
 //
 // example input: [2, 7, 9, 3, 1]
 // example output: 12

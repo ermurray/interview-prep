@@ -21,6 +21,8 @@
 // best(1) are 0 (you may start there for free) and are the base cases; best(N) is the answer. Every DP
 // in this folder follows these steps: say what one entry means, write how it is built from smaller
 // entries, set the base cases, then fill in order. Like Fibonacci, only the last two values are needed.
+// Fill them forward with a loop: with 100,000 steps, a recursive top-down version nests 100,000 calls
+// deep and overflows the stack ("Maximum call stack size exceeded").
 //
 // example input: [10, 15, 20]
 // example output: 15

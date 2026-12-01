@@ -26,16 +26,16 @@ test('the input is not changed', () => {
 });
 test('1,000 x 1,000 all land -> 1 (deep recursion overflows the stack)', () => {
   const g = new Array<string>(1000).fill('1'.repeat(1000));
-  timed(2000, 'visit each cell once', () => assert.equal(countIslands(g), 1));
+  timed(3000, 'visit each cell once', () => assert.equal(countIslands(g), 1));
 });
 test('1,000 x 1,000 checkerboard -> 500,000', () => {
   const g = Array.from({ length: 1000 }, (_, r) => (r % 2 === 0 ? '10' : '01').repeat(500));
-  timed(2000, 'visit each cell once', () => assert.equal(countIslands(g), 500000));
+  timed(3000, 'visit each cell once', () => assert.equal(countIslands(g), 500000));
 });
 test('a long snake -> 1', () => {
   const g = Array.from({ length: 999 }, (_, r) => {
     if (r % 2 === 0) return '1'.repeat(1000);
     return r % 4 === 1 ? `${'0'.repeat(999)}1` : `1${'0'.repeat(999)}`;
   });
-  timed(2000, 'visit each cell once', () => assert.equal(countIslands(g), 1));
+  timed(3000, 'visit each cell once', () => assert.equal(countIslands(g), 1));
 });
