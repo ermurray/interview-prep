@@ -5,7 +5,7 @@ Written in **TypeScript**. Node 24 runs the `.ts` files directly (it strips the 
 no build step and the tests need nothing installed: just Node 24+ and the built-in test runner.
 Type-checking, linting and formatting need `npm install` (see [Type-checking and linting](#type-checking-and-linting)).
 
-There are five series. Series 1–4 each practise the same concepts with different problems (for example,
+There are six series. Series 1–4 each practise the same concepts with different problems (for example,
 *unpaired element* → *missing element* → *duplicate value* → *majority element*, or *skyline blocks* →
 *largest rectangle* → *sum of slice minimums* → *trapping rain water*). Each question in series 2-4
 names its counterparts in the earlier series.
@@ -13,6 +13,11 @@ names its counterparts in the earlier series.
 Series 5 is different: it covers the Codility lesson topics the first four series leave out (primes
 and divisors, GCD, Fibonacci-style DP and the caterpillar method), with algorithm questions only (no
 `js-from-scratch` or `fullstack`).
+
+Series 6 is a back-to-basics learning path. It is organised by topic instead of difficulty:
+recursion, backtracking (permutations and friends), dynamic programming, sorting, searching, and
+the helpers lodash provides. Inside each topic the questions are numbered in the order to do them,
+from easy to hard, and each one starts with a short **Concept** section explaining the idea.
 
 ## Branches
 
@@ -103,11 +108,13 @@ prep-questions-2/<section>/<question>.ts   # series 2
 prep-questions-3/<section>/<question>.ts   # series 3
 prep-questions-4/<section>/<question>.ts   # series 4
 prep-questions-5/<section>/<question>.ts   # series 5 (basic, medium, hard only)
+prep-questions-6/<topic>/<NN-question>.ts  # series 6 (by topic, numbered in order)
 tests/<section>/<question>.test.ts         # series 1 tests
 tests-2/<section>/<question>.test.ts       # series 2 tests
 tests-3/<section>/<question>.test.ts       # series 3 tests
 tests-4/<section>/<question>.test.ts       # series 4 tests
 tests-5/<section>/<question>.test.ts       # series 5 tests
+tests-6/<topic>/<NN-question>.test.ts      # series 6 tests
 run-tests.ts                               # test runner
 scripts/check-unanswered.ts                # keeps main free of answers
 scripts/check-no-practice-commits.ts       # keeps practice commits out of main
@@ -133,9 +140,24 @@ Series 5 (gap-filling topics):
 | `medium` | semiprime ranges, non-divisors, distinct absolute values, count triangles, distinct slices, best dice path | sieve + prefix sums, caterpillar, DP |
 | `hard`   | Fibonacci frog, blocks with peaks, flags on peaks, common prime divisors, min abs sum with signs | BFS, divisors, √N bounds, GCD, knapsack DP |
 
+Series 6 (fundamentals, by topic; work through each folder in number order):
+
+| Topic          | Questions |
+| -------------- | --------- |
+| `recursion`    | 01 sum to n, 02 factorial, 03 reverse a string, 04 is palindrome, 05 fast power, 06 max depth, 07 nested sum, 08 tower of Hanoi |
+| `backtracking` | 01 subsets, 02 permutations, 03 unique permutations, 04 combinations, 05 combination sum, 06 generate parentheses, 07 word search, 08 n-queens, 09 next permutation |
+| `dp`           | 01 Fibonacci with memo, 02 Fibonacci bottom-up, 03 min-cost stairs, 04 house robber, 05 unique paths, 06 0/1 knapsack, 07 longest common subsequence, 08 longest increasing subsequence, 09 edit distance |
+| `sorting`      | 01 bubble, 02 selection, 03 insertion, 04 merge, 05 quick, 06 counting, 07 heap, 08 k-th smallest (quickselect) |
+| `searching`    | 01 linear, 02 binary, 03 first and last position, 04 lower bound, 05 rotated array, 06 integer square root, 07 shortest path in a grid (BFS), 08 count islands (DFS) |
+| `lodash`       | 01 chunk, 02 uniq / uniqBy, 03 flattenDeep, 04 groupBy, 05 pick / omit, 06 get / set, 07 memoize, 08 curry, 09 isEqual, 10 cloneDeep |
+
+Some series 6 questions ask you to write something JavaScript already has (sorting, `flat`,
+`structuredClone`, `Object.groupBy`). Their tests switch that built-in off while your code runs, so
+calling it fails with "... is not allowed in this question".
+
 ## Running tests
 
-Series 1 is the default. Add `--series N` / `-s N` for series 2, 3, 4 or 5.
+Series 1 is the default. Add `--series N` / `-s N` for series 2, 3, 4, 5 or 6.
 
 ```sh
 node run-tests.ts                          # every series 1 test
@@ -154,6 +176,8 @@ node run-tests.ts -s 3                     # every series 3 test
 node run-tests.ts -s 4 hard word-ladder    # one series 4 question
 node run-tests.ts -s 4                     # every series 4 test
 node run-tests.ts -s 5 hard fibonacci-frog # one series 5 question
+node run-tests.ts -s 6 dp                  # one series 6 topic
+node run-tests.ts -s 6 dp 04-house-robber  # one series 6 question
 
 node run-tests.ts --help                   # usage
 ```
@@ -167,11 +191,13 @@ npm run test:2 -- hard coin-ways           # series 2, one question
 npm run test:3 -- hard open-the-lock       # series 3, one question
 npm run test:4 -- medium min-window        # series 4, one question
 npm run test:5 -- basic count-primes       # series 5, one question
+npm run test:6 -- sorting 04-merge-sort    # series 6, one question
 npm run test:list                          # list series 1
 npm run test:2:list                        # list series 2
 npm run test:3:list                        # list series 3
 npm run test:4:list                        # list series 4
 npm run test:5:list                        # list series 5
+npm run test:6:list                        # list series 6
 ```
 
 Any test that runs longer than 10 seconds fails instead of hanging. On `main` every test fails,
@@ -215,6 +241,6 @@ SOLUTIONS_DIR=./my-other-attempt node run-tests.ts hard
    (30 min Easy, 45 Medium, 60 Hard).
 2. Write your solution in the stub function, replacing the `throw new Error('Not implemented');` line.
    The parameter and return types are part of the question; keep the `export { ... }` line at the bottom.
-3. Run that question's tests: `node run-tests.ts [-s 2|3|4|5] <section> <question>`. Run
+3. Run that question's tests: `node run-tests.ts [-s 2|3|4|5|6] <section> <question>`. Run
    `npm run typecheck` too: the types are part of the practice.
 4. Score yourself 1–4 and redo anything scored 1–2 a week later.

@@ -14,6 +14,8 @@
     "test:4:list": "node run-tests.ts --series 4 --list",
     "test:5": "node run-tests.ts --series 5",
     "test:5:list": "node run-tests.ts --series 5 --list",
+    "test:6": "node run-tests.ts --series 6",
+    "test:6:list": "node run-tests.ts --series 6 --list",
     "check:unanswered": "node scripts/check-unanswered.ts",
     "check:no-practice": "node scripts/check-no-practice-commits.ts",
     "setup": "git config core.hooksPath .githooks",
