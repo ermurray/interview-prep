@@ -9,6 +9,7 @@
 //   node run-tests.ts -s 3 medium car-pooling         # series 3 (prep-questions-3)
 //   node run-tests.ts -s 4 hard word-ladder           # series 4 (prep-questions-4)
 //   node run-tests.ts -s 5 basic count-primes         # series 5 (prep-questions-5)
+//   node run-tests.ts -s 6 dp 04-house-robber          # series 6 (prep-questions-6)
 //   node run-tests.ts --list                          # list sections and questions (add -s 2)
 //   node run-tests.ts --spec basic                    # use Node's built-in reporter instead
 //
