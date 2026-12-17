@@ -33,8 +33,22 @@
 // example output: 2
 
 const meetingRooms = (intervals: [number, number][]): number => {
-  // your solution here
-  throw new Error('Not implemented');
+  const sortedByStart = intervals.toSorted((a, b) => a[0] - b[0]);
+  const sortedByEnd = intervals.toSorted((a, b) => a[1] - b[1]);
+
+  let maxRooms = 0;
+  let nextToEndIndex = 0;
+
+  for (const meeting of sortedByStart) {
+    const [start] = meeting;
+    if (start < sortedByEnd[nextToEndIndex][1]) {
+      maxRooms += 1;
+    } else {
+      nextToEndIndex += 1;
+    }
+  }
+
+  return maxRooms;
 };
 
 export { meetingRooms };

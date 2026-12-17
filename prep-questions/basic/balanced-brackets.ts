@@ -28,9 +28,24 @@
 // example input: "([)()]"
 // example output: 0
 
+const bracketPairs: Record<string, string> = {
+  '{': '}',
+  '[': ']',
+  '(': ')',
+};
+
 const balancedBrackets = (str: string): number => {
-  // your solution here
-  throw new Error('Not implemented');
+  if (str.length % 2 !== 0) return 0;
+  const openingBracketsStack: string[] = [];
+  for (const char of str) {
+    if (bracketPairs[char]) {
+      openingBracketsStack.push(char);
+    } else {
+      const lastOpeningBracket = openingBracketsStack.pop();
+      if (lastOpeningBracket === undefined || bracketPairs[lastOpeningBracket] !== char) return 0;
+    }
+  }
+  return openingBracketsStack.length === 0 ? 1 : 0;
 };
 
 export { balancedBrackets };

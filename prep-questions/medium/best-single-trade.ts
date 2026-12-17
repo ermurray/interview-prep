@@ -31,8 +31,20 @@
 // example output: 5
 
 const bestSingleTrade = (prices: number[]): number => {
-  // your solution here
-  throw new Error('Not implemented');
+  let min = prices[0];
+  let profit = 0;
+
+  for (const p of prices) {
+    if (p <= min) {
+      min = p;
+    }
+    const currentProfit = p - min;
+    if (currentProfit > profit) {
+      profit = currentProfit;
+    }
+  }
+
+  return profit;
 };
 
 export { bestSingleTrade };

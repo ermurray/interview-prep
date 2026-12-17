@@ -31,9 +31,16 @@
 // example input: [1, 2, 3, 4, 5], 2
 // example output: [4, 5, 1, 2, 3]
 
-const rotateArray = (A: number[], K: number): number[] => {
-  // your solution here
-  throw new Error('Not implemented');
+// Naive approach
+const rotateArray = (array: number[], k: number): number[] => {
+  if (k <= 0 || k % array.length === 0) return array;
+
+  const arrayCopy = [...array];
+  const spliced = arrayCopy.splice(array.length - (k % array.length));
+
+  arrayCopy.unshift(...spliced);
+
+  return arrayCopy;
 };
 
 export { rotateArray };

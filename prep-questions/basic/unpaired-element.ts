@@ -29,8 +29,16 @@
 // example output: 7
 
 const unpairedElement = (array: number[]): number => {
-  // your solution here
-  throw new Error('Not implemented');
+  const seen = new Set<number>();
+  array.forEach((el) => {
+    if (seen.has(el)) {
+      seen.delete(el);
+    } else {
+      seen.add(el);
+    }
+  });
+
+  return seen.values().next().value as number;
 };
 
 export { unpairedElement };

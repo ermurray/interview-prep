@@ -31,9 +31,24 @@
 // example input: 1041
 // example output: 5
 
-const longestZeroRun = (N: number): number => {
-  // your solution here
-  throw new Error('Not implemented');
+// Naive approach
+const longestZeroRun = (input: number): number => {
+  const binaryString = input.toString(2).split('');
+
+  let count = 0;
+  let longest = 0;
+  binaryString.forEach((char) => {
+    if (char === '0') {
+      count += 1;
+    }
+
+    if (char === '1' && count > longest) {
+      longest = count;
+      count = 0;
+    }
+  });
+
+  return longest;
 };
 
 export { longestZeroRun };

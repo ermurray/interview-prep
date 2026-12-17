@@ -31,8 +31,22 @@
 // example output: 3
 
 const longestUniqueSubstring = (str: string): number => {
-  // your solution here
-  throw new Error('Not implemented');
+  const seen = new Map<string, number>();
+  let windowStart = 0;
+  let longest = 0;
+
+  for (let i = 0; i < str.length; i++) {
+    const char = str[i];
+    const lastSeen = seen.get(char);
+    if (lastSeen !== undefined && lastSeen >= windowStart) {
+      windowStart = lastSeen + 1;
+    }
+
+    seen.set(char, i);
+    longest = Math.max(longest, i - windowStart + 1);
+  }
+
+  return longest;
 };
 
 export { longestUniqueSubstring };

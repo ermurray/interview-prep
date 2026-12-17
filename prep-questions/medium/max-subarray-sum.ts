@@ -28,8 +28,15 @@
 // example output: 6
 
 const maxSubarraySum = (array: number[]): number => {
-  // your solution here
-  throw new Error('Not implemented');
+  let current = array[0];
+  let best = array[0];
+
+  for (let i = 1; i <= array.length - 1; i++) {
+    current = Math.max(array[i], current + array[i]);
+    best = Math.max(best, current);
+  }
+
+  return best;
 };
 
 export { maxSubarraySum };

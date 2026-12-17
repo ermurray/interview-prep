@@ -35,8 +35,22 @@
 // example output: 3
 
 const coinChange = (coins: number[], amount: number): number => {
-  // your solution here
-  throw new Error('Not implemented');
+  let overrun = amount + 1;
+  const sumsByIndex: number[] = [0];
+
+  for (let sum = 1; sum <= amount; sum++) {
+    let currentBest = overrun;
+    for (const coin of coins) {
+      if (coin <= sum && sumsByIndex[sum - coin] + 1 < currentBest) {
+        currentBest = sumsByIndex[sum - coin] + 1;
+      }
+      sumsByIndex[sum] = currentBest;
+    }
+  }
+
+  return sumsByIndex[amount] === overrun ? -1 : sumsByIndex[amount];
 };
+
+// index of the array is the current target sum and the value at that index is number of coins to get to that sumg
 
 export { coinChange };

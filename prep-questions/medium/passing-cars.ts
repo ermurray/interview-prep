@@ -30,8 +30,18 @@
 // example output: 5
 
 const passingCars = (array: number[]): number => {
-  // your solution here
-  throw new Error('Not implemented');
+  let passers = 0;
+  let passes = 0;
+
+  for (let i = 0; i <= array.length - 1; i++) {
+    if (array[i] === 0) {
+      passers += 1;
+    } else {
+      passes += passers;
+    }
+  }
+
+  return passes > 1000000000 ? -1 : passes;
 };
 
 export { passingCars };
